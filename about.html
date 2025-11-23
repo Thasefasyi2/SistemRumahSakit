@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - RS Sejahtera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-green: #10B981;
+            --neutral-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.25rem;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: #E5E7EB;
+            z-index: 1;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-800 pt-16">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-plus text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl font-bold text-gray-800">RS Sejahtera</h1>
+                        <p class="text-xs text-gray-500">Melayani dengan Sepenuh Hati</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Beranda</a>
+                    <a href="patient-data.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Data Pasien</a>
+                    <a href="about.html" class="nav-link text-blue-600 font-medium">Tentang</a>
+                    <a href="facilities.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Fasilitas</a>
+                    <a href="doctors.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Dokter</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Kontak</a>
+                </div>
+                
+                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="py-16 bg-gradient-to-br from-blue-50 to-green-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Tentang <span class="gradient-text">RS Sejahtera</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Sejak berdiri pada tahun 1990, RS Sejahtera telah menjadi pilihan utama 
+                    masyarakat Indonesia dalam memperoleh layanan kesehatan berkualitas 
+                    dengan teknologi modern dan tim medis profesional.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Mission Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="font-display text-3xl font-bold text-gray-800 mb-6">
+                        Visi & <span class="gradient-text">Misi</span>
+                    </h2>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-4">
+                            <i class="fas fa-eye mr-2"></i>Visi Kami
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Menjadi rumah sakit terdepan di Indonesia yang menyediakan layanan kesehatan 
+                            berkualitas dunia dengan mengutamakan keselamatan pasien, kepuasan pelanggan, 
+                            dan pelayanan yang berkelanjutan.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4">
+                            <i class="fas fa-bullseye mr-2"></i>Misi Kami
+                        </h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Menyediakan layanan kesehatan berkualitas dengan standar internasional</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Mengembangkan sistem manajemen yang efisien dan berkelanjutan</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Meningkatkan kompetensi sumber daya manusia secara berkelanjutan</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Membangun kemitraan strategis dengan berbagai pihak</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span>Mengutamakan keselamatan pasien dalam setiap layanan</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="scroll-reveal">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100 rounded-3xl transform rotate-3"></div>
+                        <div class="relative bg-white rounded-3xl p-8 shadow-2xl">
+                            <img src="resources/hero-medical.jpg" alt="RS Sejahtera" 
+                                 class="w-full h-64 object-cover rounded-2xl mb-6">
+                            <div class="text-center">
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">RS Sejahtera</h4>
+                                <p class="text-gray-600">Melayani dengan Sepenuh Hati</p>
+                                <div class="flex justify-center space-x-4 mt-4">
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-blue-600">34</div>
+                                        <div class="text-sm text-gray-500">Tahun Pengalaman</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-green-600">50+</div>
+                                        <div class="text-sm text-gray-500">Dokter Spesialis</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-purple-600">200+</div>
+                                        <div class="text-sm text-gray-500">Tempat Tidur</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Nilai <span class="gradient-text">Inti</span> Kami
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Lima nilai utama yang menjadi panduan dalam setiap tindakan dan keputusan kami 
+                    untuk memberikan pelayanan kesehatan terbaik.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="value-card scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Kepedulian</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Menunjukkan kepedulian yang tulus terhadap pasien dan keluarga, 
+                        dengan mengutamakan kenyamanan dan kebutuhan mereka.
+                    </p>
+                </div>
+                
+                <div class="value-card scroll-reveal">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Keamanan</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Mengutamakan keselamatan pasien dalam setiap aspek pelayanan, 
+                        dengan standar protokol keamanan yang ketat.
+                    </p>
+                </div>
+                
+                <div class="value-card scroll-reveal">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Keunggulan</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Berkomitmen untuk mencapai keunggulan dalam pelayanan medis 
+                        melalui pengembangan berkelanjutan.
+                    </p>
+                </div>
+                
+                <div class="value-card scroll-reveal">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Kolaborasi</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Bekerja sama sebagai tim yang solid untuk memberikan 
+                        hasil terbaik bagi pasien dan rumah sakit.
+                    </p>
+                </div>
+                
+                <div class="value-card scroll-reveal">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lightbulb text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Inovasi</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Terus berinovasi dan mengadopsi teknologi terbaru 
+                        untuk meningkatkan kualitas pelayanan.
+                    </p>
+                </div>
+                
+                <div class="value-card scroll-reveal">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-balance-scale text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Integritas</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Menjaga integritas dan etika profesional dalam 
+                        setiap interaksi dan keputusan yang diambil.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Sejarah <span class="gradient-text">Singkat</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Perjalanan panjang RS Sejahtera dalam melayani kesehatan masyarakat Indonesia 
+                    dari tahun ke tahun.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">1990</span>
+                            <h3 class="text-xl font-bold text-gray-800">Berdiri RS Sejahtera</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            RS Sejahtera didirikan dengan kapasitas 50 tempat tidun dan fasilitas dasar. 
+                            Fokus utama pada layanan umum dan persalinan untuk masyarakat sekitar.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">1995</span>
+                            <h3 class="text-xl font-bold text-gray-800">Ekspansi Fasilitas</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Perluasan bangunan dengan penambahan 100 tempat tidur dan unit IGD 24 jam. 
+                            Penambahan fasilitas laboratorium dan radiologi dasar.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-purple-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">2000</span>
+                            <h3 class="text-xl font-bold text-gray-800">Akreditasi Pertama</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Mendapatkan akreditasi rumah sakit dari Kementerian Kesehatan dengan peringkat baik. 
+                            Penambahan layanan spesialis seperti bedah, penyakit dalam, dan anak.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-red-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">2010</span>
+                            <h3 class="text-xl font-bold text-gray-800">Modernisasi Teknologi</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Implementasi sistem informasi rumah sakit (SIMRS) dan pengadaan peralatan modern 
+                            seperti CT-Scan, MRI, dan alat operasi canggih.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-yellow-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">2015</span>
+                            <h3 class="text-xl font-bold text-gray-800">Akreditasi Paripurna</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Meraih akreditasi paripurna dengan peringkat 5 bintang dari KARS. 
+                            Penambahan layanan super spesialis dan fasilitas rawat inap kelas internasional.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-indigo-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">2020</span>
+                            <h3 class="text-xl font-bold text-gray-800">Transformasi Digital</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Implementasi rekam medis elektronik (EMR) dan layanan digital. 
+                            Optimalisasi layanan selama pandemi COVID-19 dengan protokol ketat.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-teal-50 rounded-lg p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">2024</span>
+                            <h3 class="text-xl font-bold text-gray-800">Masa Depan Kesehatan</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Melanjutkan komitmen dalam memberikan layanan kesehatan terbaik dengan 
+                            mengintegrasikan teknologi AI dan telemedicine untuk kesehatan masyarakat.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-600 to-green-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+                    Prestasi & <span class="text-yellow-300">Penghargaan</span>
+                </h2>
+                <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+                    Pengakuan atas komitmen kami dalam memberikan pelayanan kesehatan berkualitas.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="achievement-card scroll-reveal">
+                    <div class="text-4xl font-bold text-yellow-300 mb-2">5</div>
+                    <h3 class="text-lg font-semibold mb-2">Bintang Akreditasi</h3>
+                    <p class="text-blue-100 text-sm">KARS - Komite Akreditasi Rumah Sakit</p>
+                </div>
+                
+                <div class="achievement-card scroll-reveal">
+                    <div class="text-4xl font-bold text-yellow-300 mb-2">ISO</div>
+                    <h3 class="text-lg font-semibold mb-2">Sertifikasi</h3>
+                    <p class="text-blue-100 text-sm">ISO 9001:2015 Quality Management</p>
+                </div>
+                
+                <div class="achievement-card scroll-reveal">
+                    <div class="text-4xl font-bold text-yellow-300 mb-2">#1</div>
+                    <h3 class="text-lg font-semibold mb-2">Rumah Sakit Terbaik</h3>
+                    <p class="text-blue-100 text-sm">Healthcare Asia Awards 2023</p>
+                </div>
+                
+                <div class="achievement-card scroll-reveal">
+                    <div class="text-4xl font-bold text-yellow-300 mb-2">A+</div>
+                    <h3 class="text-lg font-semibold mb-2">Rating Layanan</h3>
+                    <p class="text-blue-100 text-sm">Patient Satisfaction Survey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-plus text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold">RS Sejahtera</h3>
+                            <p class="text-sm text-gray-400">Melayani dengan Sepenuh Hati</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Rumah sakit terpercaya dengan layanan kesehatan berkualitas 
+                        dan tim medis profesional untuk kesehatan optimal Anda.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">IGD 24 Jam</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Jalan</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Inap</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Laboratorium</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Radiologi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak Kami</h4>
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-400"></i>
+                            <span>1500-123 (Emergency)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span>info@rssejahtera.co.id</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Jl. Kesehatan No. 123, Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RS Sejahtera. Hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize scroll reveal animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart',
+                            delay: anime.stagger(100)
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all scroll-reveal elements
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Add hover effects for value cards
+            document.querySelectorAll('.value-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this.querySelector('i'),
+                        scale: [1, 1.2],
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this.querySelector('i'),
+                        scale: [1.2, 1],
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            });
+
+            // Add hover effects for achievement cards
+            document.querySelectorAll('.achievement-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this.querySelector('div'),
+                        scale: [1, 1.1],
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this.querySelector('div'),
+                        scale: [1.1, 1],
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

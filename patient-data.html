@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pasien - RS Sejahtera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-green: #10B981;
+            --neutral-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .form-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6B7280;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #4B5563;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background: #EF4444;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            background: #DC2626;
+            transform: translateY(-1px);
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .table-row:hover {
+            background-color: #F8FAFC;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+        }
+        
+        .search-input {
+            padding-left: 40px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: #10B981;
+        }
+        
+        .notification.error {
+            background: #EF4444;
+        }
+        
+        .notification.warning {
+            background: #F59E0B;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid #E5E7EB;
+            border-top: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 pt-16">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-plus text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl font-bold text-gray-800">RS Sejahtera</h1>
+                        <p class="text-xs text-gray-500">Melayani dengan Sepenuh Hati</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Beranda</a>
+                    <a href="patient-data.html" class="nav-link text-blue-600 font-medium">Data Pasien</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Tentang</a>
+                    <a href="facilities.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Fasilitas</a>
+                    <a href="doctors.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Dokter</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Kontak</a>
+                </div>
+                
+                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="py-12 bg-gradient-to-br from-blue-50 to-green-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Manajemen <span class="text-blue-600">Data Pasien</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Kelola data pasien dengan sistem yang terorganisir dan mudah diakses. 
+                    Tambah, edit, dan hapus informasi pasien sesuai kebutuhan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Cards -->
+    <section class="py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stats-card text-center">
+                    <div class="text-2xl font-bold text-blue-600" id="total-patients">0</div>
+                    <p class="text-gray-600 text-sm">Total Pasien</p>
+                </div>
+                <div class="stats-card text-center">
+                    <div class="text-2xl font-bold text-green-600" id="avg-age">0</div>
+                    <p class="text-gray-600 text-sm">Rata-rata Usia</p>
+                </div>
+                <div class="stats-card text-center">
+                    <div class="text-2xl font-bold text-purple-600" id="today-visits">0</div>
+                    <p class="text-gray-600 text-sm">Kunjungan Hari Ini</p>
+                </div>
+                <div class="stats-card text-center">
+                    <div class="text-2xl font-bold text-red-600" id="critical-cases">0</div>
+                    <p class="text-gray-600 text-sm">Kasus Darurat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Form -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="form-card p-8 max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800" id="form-title">Tambah Data Pasien Baru</h2>
+                    <button type="button" id="cancel-edit" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium hidden">
+                        <i class="fas fa-times mr-2"></i>Batal
+                    </button>
+                </div>
+                
+                <form id="patient-form" class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="medical-record-number" class="block text-sm font-medium text-gray-700 mb-2">
+                            Nomor Rekam Medis
+                        </label>
+                        <input type="text" id="medical-record-number" name="medicalRecordNumber" 
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50" 
+                               readonly placeholder="Auto-generated">
+                    </div>
+                    
+                    <div>
+                        <label for="patient-name" class="block text-sm font-medium text-gray-700 mb-2">
+                            Nama Lengkap Pasien <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="patient-name" name="patientName" required
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" 
+                               placeholder="Masukkan nama lengkap pasien">
+                    </div>
+                    
+                    <div>
+                        <label for="patient-age" class="block text-sm font-medium text-gray-700 mb-2">
+                            Usia <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="patient-age" name="patientAge" required min="0" max="150"
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" 
+                               placeholder="Masukkan usia pasien">
+                    </div>
+                    
+                    <div>
+                        <label for="patient-gender" class="block text-sm font-medium text-gray-700 mb-2">
+                            Jenis Kelamin <span class="text-red-500">*</span>
+                        </label>
+                        <select id="patient-gender" name="patientGender" required
+                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg">
+                            <option value="">Pilih jenis kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <label for="patient-symptoms" class="block text-sm font-medium text-gray-700 mb-2">
+                            Gejala/Keluhan <span class="text-red-500">*</span>
+                        </label>
+                        <textarea id="patient-symptoms" name="patientSymptoms" required rows="4"
+                                  class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" 
+                                  placeholder="Jelaskan gejala atau keluhan yang dirasakan pasien"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="patient-phone" class="block text-sm font-medium text-gray-700 mb-2">
+                            Nomor Telepon
+                        </label>
+                        <input type="tel" id="patient-phone" name="patientPhone"
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" 
+                               placeholder="Masukkan nomor telepon">
+                    </div>
+                    
+                    <div>
+                        <label for="patient-address" class="block text-sm font-medium text-gray-700 mb-2">
+                            Alamat
+                        </label>
+                        <input type="text" id="patient-address" name="patientAddress"
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg" 
+                               placeholder="Masukkan alamat pasien">
+                    </div>
+                    
+                    <div class="md:col-span-2 flex justify-end space-x-4 mt-6">
+                        <button type="button" id="reset-form" class="btn-secondary text-white px-6 py-3 rounded-lg font-medium">
+                            <i class="fas fa-undo mr-2"></i>Reset
+                        </button>
+                        <button type="submit" id="submit-btn" class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                            <i class="fas fa-save mr-2"></i>Simpan Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="search-container flex-1 max-w-md">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Cari pasien berdasarkan nama atau nomor RM..."
+                           class="search-input w-full px-4 py-3 border border-gray-300 rounded-lg">
+                </div>
+                
+                <div class="flex gap-4">
+                    <select id="filter-gender" class="px-4 py-3 border border-gray-300 rounded-lg">
+                        <option value="">Semua Gender</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                    
+                    <button id="export-btn" class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                        <i class="fas fa-download mr-2"></i>Export
+                    </button>
+                    
+                    <button id="import-btn" class="btn-secondary text-white px-6 py-3 rounded-lg font-medium">
+                        <i class="fas fa-upload mr-2"></i>Import
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Table -->
+    <section class="pb-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="table-container">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800">Daftar Pasien</h3>
+                    <p class="text-gray-600 mt-1">Kelola data pasien yang terdaftar di rumah sakit</p>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">No</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">No. RM</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Nama Pasien</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Usia</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Gender</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Gejala</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Tanggal</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-table-body" class="divide-y divide-gray-200">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="no-data" class="p-12 text-center text-gray-500 hidden">
+                    <i class="fas fa-user-injured text-6xl mb-4 text-gray-300"></i>
+                    <h3 class="text-xl font-semibold mb-2">Belum Ada Data Pasien</h3>
+                    <p>Silakan tambahkan data pasien baru untuk memulai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Detail Modal -->
+    <div id="patient-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Detail Pasien</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="modal-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Import Data Pasien</h3>
+                <button id="close-import-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Pilih File JSON
+                </label>
+                <input type="file" id="import-file" accept=".json" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+            </div>
+            
+            <div class="flex justify-end space-x-4">
+                <button id="cancel-import" class="btn-secondary text-white px-4 py-2 rounded-lg font-medium">
+                    Batal
+                </button>
+                <button id="confirm-import" class="btn-primary text-white px-4 py-2 rounded-lg font-medium">
+                    Import Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="file-input" accept=".json" style="display: none;">
+
+    <script src="main.js"></script>
+</body>
+</html>

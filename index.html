@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Sejahtera - Melayani dengan Sepenuh Hati</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-green: #10B981;
+            --neutral-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('resources/hero-medical.jpg') center/cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-plus text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl font-bold text-gray-800">RS Sejahtera</h1>
+                        <p class="text-xs text-gray-500">Melayani dengan Sepenuh Hati</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Beranda</a>
+                    <a href="patient-data.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Data Pasien</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Tentang</a>
+                    <a href="facilities.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Fasilitas</a>
+                    <a href="doctors.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Dokter</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Kontak</a>
+                </div>
+                
+                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="floating-particles">
+            <div class="particle" style="width: 8px; height: 8px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="width: 12px; height: 12px; top: 60%; left: 80%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 6px; height: 6px; top: 40%; left: 70%; animation-delay: 4s;"></div>
+            <div class="particle" style="width: 10px; height: 10px; top: 80%; left: 20%; animation-delay: 1s;"></div>
+            <div class="particle" style="width: 14px; height: 14px; top: 30%; left: 90%; animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        <span class="gradient-text" data-splitting>Rumah Sakit</span><br>
+                        <span class="text-gray-800" data-splitting>Terpercaya untuk</span><br>
+                        <span class="gradient-text" id="typed-text"></span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl">
+                        RS Sejahtera menyediakan layanan kesehatan berkualitas dengan teknologi modern 
+                        dan tim medis profesional. Kami berkomitmen memberikan pelayanan terbaik 
+                        untuk kesehatan Anda dan keluarga.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="patient-data.html" class="btn-primary text-white px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center justify-center space-x-2">
+                            <i class="fas fa-user-md"></i>
+                            <span>Data Pasien</span>
+                        </a>
+                        <a href="contact.html" class="bg-white text-blue-600 border-2 border-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-50 transition-all duration-300 inline-flex items-center justify-center space-x-2">
+                            <i class="fas fa-phone"></i>
+                            <span>Hubungi Kami</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100 rounded-3xl transform rotate-3"></div>
+                        <div class="relative bg-white rounded-3xl p-8 shadow-2xl">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-heartbeat text-blue-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-800">Emergency 24/7</h3>
+                                    <p class="text-sm text-gray-600">Siap membantu kapan saja</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-user-md text-green-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-800">Dokter Spesialis</h3>
+                                    <p class="text-sm text-gray-600">Tim medis profesional</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-microscope text-purple-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-800">Lab Modern</h3>
+                                    <p class="text-sm text-gray-600">Teknologi canggih</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fas fa-bed text-red-600 text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-800">Rawat Inap</h3>
+                                    <p class="text-sm text-gray-600">Kamar nyaman</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="scroll-reveal">
+                    <div class="stats-counter" data-target="15000">0</div>
+                    <p class="text-gray-600 font-medium">Pasien Terlayani</p>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="stats-counter" data-target="50">0</div>
+                    <p class="text-gray-600 font-medium">Dokter Spesialis</p>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="stats-counter" data-target="200">0</div>
+                    <p class="text-gray-600 font-medium">Tempat Tidur</p>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="stats-counter" data-target="24">0</div>
+                    <p class="text-gray-600 font-medium">Jam Layanan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Layanan <span class="gradient-text">Unggulan</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Kami menyediakan berbagai layanan kesehatan lengkap dengan standar internasional 
+                    untuk memenuhi kebutuhan medis Anda.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card p-8 scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-ambulance text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">IGD 24 Jam</h3>
+                    <p class="text-gray-600 mb-4">
+                        Unit Gawat Darurat siap melayani kondisi darurat medis 24 jam penuh 
+                        dengan tim medis berpengalaman dan peralatan lengkap.
+                    </p>
+                    <a href="facilities.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                        Pelajari Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card p-8 scroll-reveal">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heartbeat text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Rawat Jalan</h3>
+                    <p class="text-gray-600 mb-4">
+                        Pelayanan pemeriksaan dan konsultasi medis dengan dokter spesialis 
+                        untuk berbagai keluhan kesehatan.
+                    </p>
+                    <a href="facilities.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                        Pelajari Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card p-8 scroll-reveal">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-bed text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Rawat Inap</h3>
+                    <p class="text-gray-600 mb-4">
+                        Fasilitas rawat inap dengan berbagai kelas kamar yang nyaman 
+                        dan dilengkapi dengan peralatan medis modern.
+                    </p>
+                    <a href="facilities.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                        Pelajari Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card p-8 scroll-reveal">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-microscope text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Laboratorium</h3>
+                    <p class="text-gray-600 mb-4">
+                        Laboratorium klinik dengan teknologi canggih untuk berbagai 
+                        jenis pemeriksaan darah, urin, dan tes diagnostik lainnya.
+                    </p>
+                    <a href="facilities.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                        Pelajari Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card p-8 scroll-reveal">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-x-ray text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Radiologi</h3>
+                    <p class="text-gray-600 mb-4">
+                        Pelayanan pencitraan medis seperti X-Ray, CT-Scan, dan MRI 
+                        untuk diagnosis yang akurat.
+                    </p>
+                    <a href="facilities.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                        Pelajari Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="service-card p-8 scroll-reveal">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-baby text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Perinatologi</h3>
+                    <p class="text-gray-600 mb-4">
+                        Pelayanan kesehatan ibu dan anak dengan fasilitas persalinan 
+                        modern dan perawatan bayi baru lahir.
+                    </p>
+                    <a href="facilities.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                        Pelajari Selengkapnya <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-600 to-green-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">
+                    Butuh Pelayanan Kesehatan?
+                </h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                    Jangan ragu untuk menghubungi kami. Tim kami siap membantu 
+                    dengan pelayanan terbaik dan profesional.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="patient-data.html" class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 inline-flex items-center justify-center space-x-2">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Daftar Pasien Baru</span>
+                    </a>
+                    <a href="contact.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 inline-flex items-center justify-center space-x-2">
+                        <i class="fas fa-phone"></i>
+                        <span>Emergency Hotline</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-plus text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold">RS Sejahtera</h3>
+                            <p class="text-sm text-gray-400">Melayani dengan Sepenuh Hati</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Rumah sakit terpercaya dengan layanan kesehatan berkualitas 
+                        dan tim medis profesional untuk kesehatan optimal Anda.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">IGD 24 Jam</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Jalan</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Inap</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Laboratorium</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Radiologi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak Kami</h4>
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-400"></i>
+                            <span>1500-123 (Emergency)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span>info@rssejahtera.co.id</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Jl. Kesehatan No. 123, Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RS Sejahtera. Hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Typed.js for hero text
+            new Typed('#typed-text', {
+                strings: ['Keluarga Anda', 'Masyarakat Indonesia', 'Semua Pasien'],
+                typeSpeed: 100,
+                backSpeed: 50,
+                backDelay: 2000,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|'
+            });
+
+            // Splitting.js for text animations
+            Splitting();
+
+            // Scroll reveal animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart',
+                            delay: anime.stagger(100)
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all scroll-reveal elements
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Stats counter animation
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.dataset.target);
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+                        
+                        const counter = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(counter);
+                            }
+                            entry.target.textContent = Math.floor(current).toLocaleString();
+                        }, 16);
+                        
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.stats-counter').forEach(el => {
+                statsObserver.observe(el);
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.md\\:hidden button');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    // Add mobile menu functionality here
+                    alert('Menu mobile akan ditampilkan di sini');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

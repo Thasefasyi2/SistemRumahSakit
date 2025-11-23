@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak Kami - RS Sejahtera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-green: #10B981;
+            --neutral-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .emergency-banner {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp { background: #25D366; }
+        .facebook { background: #1877F2; }
+        .instagram { background: linear-gradient(45deg, #E4405F, #C13584); }
+        .twitter { background: #1DA1F2; }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: #10B981;
+        }
+        
+        .notification.error {
+            background: #EF4444;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pt-16">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-plus text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl font-bold text-gray-800">RS Sejahtera</h1>
+                        <p class="text-xs text-gray-500">Melayani dengan Sepenuh Hati</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Beranda</a>
+                    <a href="patient-data.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Data Pasien</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Tentang</a>
+                    <a href="facilities.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Fasilitas</a>
+                    <a href="doctors.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Dokter</a>
+                    <a href="contact.html" class="nav-link text-blue-600 font-medium">Kontak</a>
+                </div>
+                
+                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="py-16 bg-gradient-to-br from-blue-50 to-green-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Hubungi <span class="gradient-text">Kami</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Kami siap membantu Anda dengan segala kebutuhan layanan kesehatan. 
+                    Hubungi kami melalui berbagai saluran komunikasi yang tersedia.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contact -->
+    <section class="py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="emergency-banner scroll-reveal">
+                <div class="flex items-center justify-center space-x-6">
+                    <i class="fas fa-ambulance text-4xl"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-1">Emergency Hotline</h3>
+                        <p class="text-xl">1500-123 - Siap Melayani 24 Jam</p>
+                        <p class="text-sm mt-2 opacity-90">Untuk kondisi darurat medis, segera hubungi nomor di atas</p>
+                    </div>
+                    <i class="fas fa-phone text-4xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-16">
+                <div class="contact-card scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Telepon</h3>
+                    <div class="space-y-1 text-gray-600">
+                        <p class="font-semibold text-blue-600">Emergency: 1500-123</p>
+                        <p>Informasi: (021) 123-4567</p>
+                        <p>WhatsApp: 0812-3456-7890</p>
+                        <p>Janji Temu: (021) 123-4568</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card scroll-reveal">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Email</h3>
+                    <div class="space-y-1 text-gray-600">
+                        <p>info@rssejahtera.co.id</p>
+                        <p>janji.temu@rssejahtera.co.id</p>
+                        <p>media@rssejahtera.co.id</p>
+                        <p>career@rssejahtera.co.id</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card scroll-reveal">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Alamat</h3>
+                    <div class="text-gray-600">
+                        <p class="font-semibold">Jl. Kesehatan No. 123</p>
+                        <p>Jakarta Pusat, 10110</p>
+                        <p>DKI Jakarta, Indonesia</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card scroll-reveal">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Jam Operasional</h3>
+                    <div class="space-y-1 text-gray-600">
+                        <p class="font-semibold">IGD: 24 Jam</p>
+                        <p>Rawat Jalan: 07:00-17:00</p>
+                        <p>Administrasi: 08:00-16:00</p>
+                        <p>Apotek: 06:00-20:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form and Map -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="scroll-reveal">
+                    <h2 class="font-display text-3xl font-bold text-gray-800 mb-6">
+                        Kirim <span class="gradient-text">Pesan</span>
+                    </h2>
+                    <p class="text-gray-600 mb-8">
+                        Silakan isi form di bawah ini untuk pertanyaan, saran, atau kritik. 
+                        Kami akan merespons pesan Anda secepat mungkin.
+                    </p>
+                    
+                    <form id="contact-form" class="contact-form">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Nama Lengkap <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="name" name="name" required
+                                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg"
+                                       placeholder="Masukkan nama lengkap">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Email <span class="text-red-500">*</span>
+                                </label>
+                                <input type="email" id="email" name="email" required
+                                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg"
+                                       placeholder="Masukkan email">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Nomor Telepon
+                                </label>
+                                <input type="tel" id="phone" name="phone"
+                                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg"
+                                       placeholder="Masukkan nomor telepon">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Subjek <span class="text-red-500">*</span>
+                                </label>
+                                <select id="subject" name="subject" required
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg">
+                                    <option value="">Pilih subjek pesan</option>
+                                    <option value="janji-temu">Janji Temu</option>
+                                    <option value="informasi">Informasi Layanan</option>
+                                    <option value="keluhan">Keluhan Pelayanan</option>
+                                    <option value="saran">Saran & Masukan</option>
+                                    <option value="kerjasama">Kerja Sama</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+                                Pesan <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="message" name="message" required rows="6"
+                                      class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg"
+                                      placeholder="Tulis pesan Anda di sini..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center mb-6">
+                            <input type="checkbox" id="privacy" name="privacy" required
+                                   class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="privacy" class="ml-2 text-sm text-gray-600">
+                                Saya setuju dengan kebijakan privasi dan syarat ketentuan layanan
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full text-white py-3 px-6 rounded-lg font-semibold">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map -->
+                <div class="scroll-reveal">
+                    <h2 class="font-display text-3xl font-bold text-gray-800 mb-6">
+                        Lokasi <span class="gradient-text">Kami</span>
+                    </h2>
+                    <p class="text-gray-600 mb-8">
+                        Temukan kami di lokasi strategis yang mudah diakses 
+                        dengan berbagai moda transportasi.
+                    </p>
+                    
+                    <div id="map" class="map-container mb-6"></div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-info-circle mr-2 text-blue-600"></i>Informasi Transportasi
+                        </h4>
+                        <ul class="space-y-1 text-sm text-gray-600">
+                            <li><i class="fas fa-bus mr-2"></i>TransJakarta: Halte Kesehatan (Koridor 1)</li>
+                            <li><i class="fas fa-train mr-2"></i>KRL: Stasiun Jakarta Kota (10 menit)</li>
+                            <li><i class="fas fa-car mr-2"></i>Parkir tersedia untuk 500 kendaraan</li>
+                            <li><i class="fas fa-taxi mr-2"></i>Area penjemputan ojek online tersedia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Additional Info -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Terhubung dengan <span class="gradient-text">Kami</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Ikuti media sosial kami untuk mendapatkan informasi terbaru 
+                    seputar layanan kesehatan dan promo kesehatan.
+                </p>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mb-12 scroll-reveal">
+                <a href="#" class="social-icon whatsapp" title="WhatsApp">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <a href="#" class="social-icon facebook" title="Facebook">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#" class="social-icon instagram" title="Instagram">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="social-icon twitter" title="Twitter">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg p-6 text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Customer Support</h3>
+                    <p class="text-gray-600 text-sm">
+                        Tim layanan pelanggan kami siap membantu Anda 
+                        dengan pertanyaan dan kebutuhan informasi.
+                    </p>
+                    <p class="text-blue-600 font-semibold mt-3">0812-3456-7890</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-comments text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Live Chat</h3>
+                    <p class="text-gray-600 text-sm">
+                        Chat langsung dengan tim kami untuk 
+                        konsultasi cepat dan pemesanan layanan.
+                    </p>
+                    <button class="bg-green-600 text-white px-4 py-2 rounded-lg mt-3 hover:bg-green-700 transition-colors">
+                        <i class="fas fa-comment mr-2"></i>Mulai Chat
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Mobile App</h3>
+                    <p class="text-gray-600 text-sm">
+                        Unduh aplikasi mobile kami untuk kemudahan 
+                        akses layanan kesehatan di mana saja.
+                    </p>
+                    <div class="flex justify-center space-x-2 mt-3">
+                        <button class="bg-gray-800 text-white px-3 py-1 rounded text-xs">
+                            <i class="fab fa-google-play mr-1"></i>Play Store
+                        </button>
+                        <button class="bg-gray-800 text-white px-3 py-1 rounded text-xs">
+                            <i class="fab fa-apple mr-1"></i>App Store
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-plus text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold">RS Sejahtera</h3>
+                            <p class="text-sm text-gray-400">Melayani dengan Sepenuh Hati</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Rumah sakit terpercaya dengan layanan kesehatan berkualitas 
+                        dan tim medis profesional untuk kesehatan optimal Anda.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">IGD 24 Jam</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Jalan</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Inap</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Laboratorium</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Radiologi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak Kami</h4>
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-400"></i>
+                            <span>1500-123 (Emergency)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span>info@rssejahtera.co.id</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Jl. Kesehatan No. 123, Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RS Sejahtera. Hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize map
+        let map;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+            setupContactForm();
+            initScrollReveal();
+        });
+
+        function initMap() {
+            // RS Sejahtera coordinates (Jakarta)
+            const lat = -6.2088;
+            const lng = 106.8456;
+            
+            map = L.map('map').setView([lat, lng], 16);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Custom marker
+            const hospitalIcon = L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background: #2563EB; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.3);"><i class="fas fa-plus"></i></div>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 20]
+            });
+            
+            L.marker([lat, lng], { icon: hospitalIcon })
+                .addTo(map)
+                .bindPopup(`
+                    <div style="text-align: center; padding: 10px;">
+                        <h3 style="margin: 0 0 8px 0; color: #2563EB; font-weight: bold;">RS Sejahtera</h3>
+                        <p style="margin: 0 0 8px 0; color: #666;">Jl. Kesehatan No. 123, Jakarta</p>
+                        <p style="margin: 0; color: #2563EB; font-weight: bold;">Emergency: 1500-123</p>
+                    </div>
+                `)
+                .openPopup();
+        }
+
+        function setupContactForm() {
+            const form = document.getElementById('contact-form');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                
+                // Validation
+                if (!data.name || !data.email || !data.subject || !data.message) {
+                    showNotification('Mohon lengkapi semua field yang wajib diisi', 'error');
+                    return;
+                }
+                
+                if (!data.privacy) {
+                    showNotification('Anda harus menyetujui kebijakan privasi', 'error');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(data.email)) {
+                    showNotification('Format email tidak valid', 'error');
+                    return;
+                }
+                
+                // Simulate form submission
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Mengirim...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    showNotification('Pesan berhasil dikirim! Kami akan merespons secepat mungkin.', 'success');
+                    form.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        function initScrollReveal() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart',
+                            delay: anime.stagger(100)
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Social media interactions
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.classList.contains('whatsapp') ? 'WhatsApp' :
+                                this.classList.contains('facebook') ? 'Facebook' :
+                                this.classList.contains('instagram') ? 'Instagram' :
+                                this.classList.contains('twitter') ? 'Twitter' : 'Media Sosial';
+                
+                showNotification(`Fitur ${platform} akan segera tersedia`, 'success');
+            });
+        });
+
+        // Mobile app buttons
+        document.querySelectorAll('button[class*="bg-gray-800"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const store = this.textContent.includes('Play Store') ? 'Google Play Store' : 'Apple App Store';
+                showNotification(`Aplikasi ${store} akan segera tersedia`, 'success');
+            });
+        });
+
+        // Live chat button
+        document.querySelector('button[class*="bg-green-600"]').addEventListener('click', function() {
+            showNotification('Fitur live chat akan segera tersedia', 'success');
+        });
+
+        // Add input formatting
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^0-9]/g, '');
+            if (value.startsWith('0')) {
+                value = value.slice(0, 15);
+            }
+            e.target.value = value;
+        });
+
+        // Add form validation styling
+        const inputs = document.querySelectorAll('input[required], select[required], textarea[required]');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim() === '') {
+                    this.classList.add('border-red-300');
+                    this.classList.remove('border-gray-300');
+                } else {
+                    this.classList.remove('border-red-300');
+                    this.classList.add('border-green-300');
+                }
+            });
+
+            input.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.classList.remove('border-red-300');
+                    this.classList.add('border-green-300');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

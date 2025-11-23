@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasilitas & Layanan - RS Sejahtera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-green: #10B981;
+            --neutral-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .facility-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .facility-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .facility-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            border: 2px solid #E5E7EB;
+            background: white;
+            color: #6B7280;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .filter-btn.active:hover {
+            color: white;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .splide__slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .service-hours {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .emergency-contact {
+            background: #EF4444;
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .emergency-contact:hover {
+            background: #DC2626;
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pt-16">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-plus text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl font-bold text-gray-800">RS Sejahtera</h1>
+                        <p class="text-xs text-gray-500">Melayani dengan Sepenuh Hati</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Beranda</a>
+                    <a href="patient-data.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Data Pasien</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Tentang</a>
+                    <a href="facilities.html" class="nav-link text-blue-600 font-medium">Fasilitas</a>
+                    <a href="doctors.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Dokter</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Kontak</a>
+                </div>
+                
+                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="py-16 bg-gradient-to-br from-blue-50 to-green-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Fasilitas & <span class="gradient-text">Layanan</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Nikmati layanan kesehatan lengkap dengan fasilitas modern dan teknologi canggih. 
+                    Kami menyediakan berbagai layanan medis untuk kebutuhan kesehatan Anda dan keluarga.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contact -->
+    <section class="py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="emergency-contact">
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-ambulance text-3xl"></i>
+                    <div>
+                        <h3 class="text-xl font-bold">Emergency Hotline</h3>
+                        <p class="text-lg">1500-123 - Siap Melayani 24/7</p>
+                    </div>
+                    <i class="fas fa-phone text-3xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="font-display text-3xl font-bold text-gray-800 mb-4">
+                    Pilih <span class="gradient-text">Layanan</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Filter layanan berdasarkan kategori untuk menemukan yang Anda butuhkan
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th-large mr-2"></i>Semua Layanan
+                </button>
+                <button class="filter-btn" data-filter="emergency">
+                    <i class="fas fa-ambulance mr-2"></i>Emergency
+                </button>
+                <button class="filter-btn" data-filter="outpatient">
+                    <i class="fas fa-user-md mr-2"></i>Rawat Jalan
+                </button>
+                <button class="filter-btn" data-filter="inpatient">
+                    <i class="fas fa-bed mr-2"></i>Rawat Inap
+                </button>
+                <button class="filter-btn" data-filter="diagnostic">
+                    <i class="fas fa-microscope mr-2"></i>Diagnostik
+                </button>
+                <button class="filter-btn" data-filter="surgery">
+                    <i class="fas fa-cut mr-2"></i>Bedah
+                </button>
+                <button class="filter-btn" data-filter="specialist">
+                    <i class="fas fa-stethoscope mr-2"></i>Spesialis
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Grid -->
+    <section class="pb-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="facilities-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Facilities will be populated by JavaScript -->
+            </div>
+            
+            <div id="no-facilities" class="text-center py-12 hidden">
+                <i class="fas fa-hospital text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-500 mb-2">Tidak ada fasilitas yang ditemukan</h3>
+                <p class="text-gray-400">Coba filter lainnya</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Hours -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Jam <span class="gradient-text">Operasional</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Informasi jam layanan untuk memudahkan Anda dalam mengakses pelayanan kesehatan
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-hours scroll-reveal">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-ambulance mr-2"></i>IGD 24 Jam
+                    </h3>
+                    <p class="text-blue-100 mb-4">Layanan darurat siap melayani kapan saja</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Senin - Minggu</span>
+                            <span class="font-semibold">24 Jam</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-hours scroll-reveal">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-user-md mr-2"></i>Rawat Jalan
+                    </h3>
+                    <p class="text-blue-100 mb-4">Pemeriksaan dan konsultasi dokter</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Senin - Jumat</span>
+                            <span class="font-semibold">07:00 - 17:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sabtu</span>
+                            <span class="font-semibold">07:00 - 14:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Minggu</span>
+                            <span class="font-semibold">08:00 - 12:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-hours scroll-reveal">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-bed mr-2"></i>Rawat Inap
+                    </h3>
+                    <p class="text-blue-100 mb-4">Perawatan pasien rawat inap</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Senin - Minggu</span>
+                            <span class="font-semibold">24 Jam</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-hours scroll-reveal">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-microscope mr-2"></i>Laboratorium
+                    </h3>
+                    <p class="text-blue-100 mb-4">Pemeriksaan laboratorium lengkap</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Senin - Jumat</span>
+                            <span class="font-semibold">06:00 - 16:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sabtu</span>
+                            <span class="font-semibold">06:00 - 13:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-hours scroll-reveal">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-x-ray mr-2"></i>Radiologi
+                    </h3>
+                    <p class="text-blue-100 mb-4">Pencitraan medis dan diagnosis</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Senin - Jumat</span>
+                            <span class="font-semibold">07:00 - 17:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sabtu</span>
+                            <span class="font-semibold">07:00 - 14:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-hours scroll-reveal">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-pills mr-2"></i>Farmasi
+                    </h3>
+                    <p class="text-blue-100 mb-4">Pelayanan resep dan obat</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Senin - Jumat</span>
+                            <span class="font-semibold">06:00 - 20:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sabtu - Minggu</span>
+                            <span class="font-semibold">07:00 - 18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facility Modal -->
+    <div id="facility-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modal-title" class="text-2xl font-bold text-gray-800"></h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="modal-body">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-plus text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold">RS Sejahtera</h3>
+                            <p class="text-sm text-gray-400">Melayani dengan Sepenuh Hati</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Rumah sakit terpercaya dengan layanan kesehatan berkualitas 
+                        dan tim medis profesional untuk kesehatan optimal Anda.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">IGD 24 Jam</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Jalan</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Rawat Inap</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Laboratorium</a></li>
+                        <li><a href="facilities.html" class="hover:text-white transition-colors">Radiologi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak Kami</h4>
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-400"></i>
+                            <span>1500-123 (Emergency)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span>info@rssejahtera.co.id</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Jl. Kesehatan No. 123, Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RS Sejahtera. Hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Facilities data
+        const facilities = [
+            {
+                id: 1,
+                name: 'IGD 24 Jam',
+                category: 'emergency',
+                icon: 'fas fa-ambulance',
+                image: 'resources/facility-1.jpg',
+                description: 'Unit Gawat Darurat siap melayani kondisi darurat medis 24 jam penuh dengan tim medis berpengalaman dan peralatan lengkap.',
+                features: [
+                    'Triage system untuk prioritas pasien',
+                    'Ruang resusitasi dengan peralatan lengkap',
+                    'Tim dokter dan perawat emergency 24 jam',
+                    'Ambulans dengan peralatan canggih',
+                    'Ruang observasi untuk monitoring intensif'
+                ],
+                contact: 'Ext. 911 / 1500-123',
+                location: 'Lantai 1 - Gedung Utama'
+            },
+            {
+                id: 2,
+                name: 'Rawat Jalan',
+                category: 'outpatient',
+                icon: 'fas fa-user-md',
+                image: 'resources/facility-2.jpg',
+                description: 'Pelayanan pemeriksaan dan konsultasi medis dengan dokter spesialis untuk berbagai keluhan kesehatan.',
+                features: [
+                    '32 poliklinik spesialis dan subspesialis',
+                    'Sistem antrian online dan offline',
+                    'Ruang tunggu yang nyaman',
+                    'Fasilitas penunjang dalam satu gedung',
+                    'Pelayanan BPJS dan asuransi'
+                ],
+                contact: 'Ext. 101-132',
+                location: 'Lantai 2-3 - Gedung Poliklinik'
+            },
+            {
+                id: 3,
+                name: 'Rawat Inap',
+                category: 'inpatient',
+                icon: 'fas fa-bed',
+                image: 'resources/facility-3.jpg',
+                description: 'Fasilitas rawat inap dengan berbagai kelas kamar yang nyaman dan dilengkapi dengan peralatan medis modern.',
+                features: [
+                    '200 tempat tidur dengan berbagai kelas',
+                    'Kamar VIP dengan fasilitas premium',
+                    'ICU, NICU, PICU dengan teknologi canggih',
+                    'Ruang perawatan khusus anak dan lansia',
+                    'Pelayanan keperawatan 24 jam'
+                ],
+                contact: 'Ext. 201-210',
+                location: 'Lantai 4-7 - Gedung Rawat Inap'
+            },
+            {
+                id: 4,
+                name: 'Laboratorium',
+                category: 'diagnostic',
+                icon: 'fas fa-microscope',
+                image: 'resources/facility-4.jpg',
+                description: 'Laboratorium klinik dengan teknologi canggih untuk berbagai jenis pemeriksaan darah, urin, dan tes diagnostik lainnya.',
+                features: [
+                    'Pemeriksaan darah lengkap dengan mesin otomatis',
+                    'Tes biokimia dan hormon dengan akurat',
+                    'Pemeriksaan mikrobiologi dan parasitologi',
+                    'Tes genetik dan molekuler',
+                    'Hasil cepat dengan sistem online'
+                ],
+                contact: 'Ext. 301',
+                location: 'Lantai 1 - Gedung Penunjang'
+            },
+            {
+                id: 5,
+                name: 'Radiologi',
+                category: 'diagnostic',
+                icon: 'fas fa-x-ray',
+                image: 'resources/facility-1.jpg',
+                description: 'Pelayanan pencitraan medis seperti X-Ray, CT-Scan, dan MRI untuk diagnosis yang akurat.',
+                features: [
+                    'CT-Scan 128 slice dengan kualitas tinggi',
+                    'MRI 3 Tesla untuk pencitraan detail',
+                    'Digital X-Ray dengan radiasi minimal',
+                    'Mammography digital untuk deteksi kanker payudara',
+                    'Ultrasound 4D untuk kehamilan'
+                ],
+                contact: 'Ext. 302',
+                location: 'Lantai 1 - Gedung Penunjang'
+            },
+            {
+                id: 6,
+                name: 'Kamar Operasi',
+                category: 'surgery',
+                icon: 'fas fa-cut',
+                image: 'resources/facility-2.jpg',
+                description: 'Kamar operasi modern dengan sistem sterilisasi canggih dan peralatan operasi terkini.',
+                features: [
+                    '8 kamar operasi dengan teknologi canggih',
+                    'Sistem laparoskopi dan robotik',
+                    'Laminar air flow untuk kesterilan maksimal',
+                    'Peralatan operasi microsurgery',
+                    'Recovery room dengan monitoring intensif'
+                ],
+                contact: 'Ext. 401',
+                location: 'Lantai 4 - Gedung Operasi'
+            },
+            {
+                id: 7,
+                name: 'Perinatologi',
+                category: 'specialist',
+                icon: 'fas fa-baby',
+                image: 'resources/facility-3.jpg',
+                description: 'Pelayanan kesehatan ibu dan anak dengan fasilitas persalinan modern dan perawatan bayi baru lahir.',
+                features: [
+                    'Ruang bersalin dengan fasilitas lengkap',
+                    'NICU untuk bayi prematur dan sakit',
+                    'Klinik kehamilan berisiko tinggi',
+                    'Pelayanan persalinan normal dan caesar',
+                    'Konseling laktasi dan perawatan bayi'
+                ],
+                contact: 'Ext. 501',
+                location: 'Lantai 5 - Gedung Perinatologi'
+            },
+            {
+                id: 8,
+                name: 'Farmasi',
+                category: 'outpatient',
+                icon: 'fas fa-pills',
+                image: 'resources/facility-4.jpg',
+                description: 'Pelayanan resep obat dan konseling medis dengan sistem yang terintegrasi dan aman.',
+                features: [
+                    'Sistem resep elektronik terintegrasi',
+                    'Stok obat lengkap 24 jam',
+                    'Konseling obat oleh apoteker profesional',
+                    'Layanan resep racikan dengan akurat',
+                    'Program obat generik berkualitas'
+                ],
+                contact: 'Ext. 601',
+                location: 'Lantai 1 - Lobby Utama'
+            },
+            {
+                id: 9,
+                name: 'Rehabilitasi Medis',
+                category: 'specialist',
+                icon: 'fas fa-dumbbell',
+                image: 'resources/facility-1.jpg',
+                description: 'Program rehabilitasi untuk pasien stroke, cedera orthopedi, dan kondisi neurologis.',
+                features: [
+                    'Ruang terapi fisik dengan peralatan modern',
+                    'Terapi okupasi untuk keterampilan sehari-hari',
+                    'Program rehabilitasi cardiac',
+                    'Terapi bicara dan bahasa',
+                    'Hydrotherapy pool dengan fasilitas lengkap'
+                ],
+                contact: 'Ext. 701',
+                location: 'Lantai 2 - Gedung Rehabilitasi'
+            },
+            {
+                id: 10,
+                name: 'Kardiologi',
+                category: 'specialist',
+                icon: 'fas fa-heartbeat',
+                image: 'resources/facility-2.jpg',
+                description: 'Pelayanan jantung dan pembuluh darah dengan peralatan diagnostik canggih.',
+                features: [
+                    'Cath lab untuk intervensi jantung',
+                    'EKG, Holter monitor, dan stress test',
+                    'Ekokardiografi 3D dan 4D',
+                            'Angiografi koroner digital',
+                    'ICCU untuk pasien kritis jantung'
+                ],
+                contact: 'Ext. 801',
+                location: 'Lantai 3 - Gedung Spesialis'
+            },
+            {
+                id: 11,
+                name: 'Onkologi',
+                category: 'specialist',
+                icon: 'fas fa-ribbon',
+                image: 'resources/facility-3.jpg',
+                description: 'Pelayanan kanker terpadu dengan pendekatan multidisipliner dan peralatan modern.',
+                features: [
+                    'Kemoterapi dengan sistem keamanan tinggi',
+                    'Radioterapi dengan linear accelerator',
+                    'Pelayanan paliatif untuk kanker lanjut',
+                    'Tumor board untuk evaluasi kasus',
+                    'Program deteksi dini kanker'
+                ],
+                contact: 'Ext. 802',
+                location: 'Lantai 3 - Gedung Onkologi'
+            },
+            {
+                id: 12,
+                name: 'ICU Terpadu',
+                category: 'inpatient',
+                icon: 'fas fa-heartbeat',
+                image: 'resources/facility-4.jpg',
+                description: 'Unit perawatan intensif dengan monitoring canggih untuk pasien kritis.',
+                features: [
+                    '20 bed ICU dengan monitor sentral',
+                    'Ventilator canggih untuk pasien respirasi',
+                    'Mesin dialisis untuk pasien ginjal',
+                    'ECMO untuk kondisi kritis ekstrem',
+                    'Tim dokter intensivis 24 jam'
+                ],
+                contact: 'Ext. 901',
+                location: 'Lantai 6 - Gedung ICU'
+            }
+        ];
+
+        // Initialize facilities page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFacilities(facilities);
+            setupFilters();
+            setupModal();
+            initScrollReveal();
+        });
+
+        function renderFacilities(facilitiesToRender) {
+            const grid = document.getElementById('facilities-grid');
+            const noData = document.getElementById('no-facilities');
+
+            if (facilitiesToRender.length === 0) {
+                grid.innerHTML = '';
+                noData.classList.remove('hidden');
+                return;
+            }
+
+            noData.classList.add('hidden');
+
+            grid.innerHTML = facilitiesToRender.map(facility => `
+                <div class="facility-card scroll-reveal" data-category="${facility.category}" onclick="showFacilityDetail(${facility.id})">
+                    <img src="${facility.image}" alt="${facility.name}" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="${facility.icon} text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">${facility.name}</h3>
+                                <p class="text-sm text-gray-500 capitalize">${facility.category}</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">${facility.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-blue-600 font-medium">
+                                <i class="fas fa-map-marker-alt mr-1"></i>${facility.location}
+                            </span>
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-phone mr-1"></i>${facility.contact}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active state
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter facilities
+                    const filter = this.dataset.filter;
+                    const filteredFacilities = filter === 'all' 
+                        ? facilities 
+                        : facilities.filter(f => f.category === filter);
+                    
+                    renderFacilities(filteredFacilities);
+                    
+                    // Re-initialize scroll reveal for new elements
+                    setTimeout(() => {
+                        initScrollReveal();
+                    }, 100);
+                });
+            });
+        }
+
+        function showFacilityDetail(id) {
+            const facility = facilities.find(f => f.id === id);
+            if (!facility) return;
+
+            document.getElementById('modal-title').textContent = facility.name;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="mb-6">
+                    <img src="${facility.image}" alt="${facility.name}" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <p class="text-gray-600 leading-relaxed">${facility.description}</p>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                        <i class="fas fa-list-check mr-2 text-blue-600"></i>Fasilitas & Layanan
+                    </h4>
+                    <ul class="space-y-2">
+                        ${facility.features.map(feature => `
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                <span class="text-gray-600">${feature}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-map-marker-alt mr-2 text-blue-600"></i>Lokasi
+                        </h5>
+                        <p class="text-gray-600">${facility.location}</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-phone mr-2 text-green-600"></i>Kontak
+                        </h5>
+                        <p class="text-gray-600">${facility.contact}</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end space-x-3">
+                    <button onclick="closeFacilityModal()" class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-times mr-2"></i>Tutup
+                    </button>
+                    <button onclick="bookAppointment('${facility.name}')" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-calendar-check mr-2"></i>Booking
+                    </button>
+                </div>
+            `;
+            
+            showModal('facility-modal');
+        }
+
+        function setupModal() {
+            document.getElementById('close-modal').addEventListener('click', closeFacilityModal);
+            document.getElementById('facility-modal').addEventListener('click', function(e) {
+                if (e.target.id === 'facility-modal') {
+                    closeFacilityModal();
+                }
+            });
+        }
+
+        function closeFacilityModal() {
+            document.getElementById('facility-modal').classList.remove('show');
+        }
+
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function bookAppointment(facilityName) {
+            alert(`Fitur booking untuk ${facilityName} akan segera tersedia. Silakan hubungi layanan pelanggan kami.`);
+            closeFacilityModal();
+        }
+
+        function initScrollReveal() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart',
+                            delay: anime.stagger(100)
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Add hover effects for facility cards
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.facility-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this.querySelector('img'),
+                        scale: [1, 1.05],
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this.querySelector('img'),
+                        scale: [1.05, 1],
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
